@@ -18,6 +18,21 @@ per problemi di **stiffness** e **lentezza** (l'integrale di collisione
 veniva ricalcolato per intero ad ogni valutazione del RHS, invece di essere
 ridotto analiticamente).
 
+La tesi trae ispirazione dal modello proposto in:
+
+> C. Boehm, Y. Farzan, T. Hambye, S. Palomares-Ruiz, S. Pascoli, *"Are small
+> neutrino masses unveiling the missing mass problem of the Universe?"*
+> (2006), arXiv:hep-ph/0612228.
+
+che introduce la stessa Lagrangiana di interazione `L ⊃ g φ N̄ ν_L` (eq. 1
+del paper) per legare massa dei neutrini e abbondanza di materia oscura.
+Il paper tratta ν_L come specie unica, senza indice di sapore — gli autori
+stessi notano che tenere conto degli effetti di sapore (a quale
+combinazione di sapori è accoppiato N) avrebbe richiesto un lavoro
+successivo, mai pubblicato. Questa è l'origine, non un difetto introdotto
+dalla riscrittura, del trattamento a specie unica generica adottato anche
+in questo codice (vedi "Modello fisico" più sotto).
+
 Questa riscrittura in Python riproduce lo stesso calcolo fisico risolvendo
 i due problemi di performance del codice originale con un approccio più
 moderno (vettorizzazione NumPy, Jacobiano analitico, riduzione angolare
@@ -34,7 +49,8 @@ L = g φ (N̄ ν_L + ν̄_L N)
 - `φ`: WIMP, scalare reale neutro.
 - `N`: fermione di Majorana pesante (mediatore).
 - `ν_L`: neutrino standard, left-handed, trattato come specie unica generica
-  (non distingue ν_e/ν_μ/ν_τ — coerente con la tesi, che non introduce un
+  (non distingue ν_e/ν_μ/ν_τ — coerente con la tesi e con il paper
+  ispiratore di Boehm et al., hep-ph/0612228, nessuno dei due introduce un
   indice di sapore in questo modello).
 
 Processi rilevanti:
@@ -124,6 +140,7 @@ boltzmann-nu-dm/
 ├── CLAUDE.md                  <- guida per Claude Code (comandi, architettura)
 ├── docs/
 │   ├── romano_2009_tesi.pdf              <- tesi originale
+│   ├── boehm.pdf                          <- paper ispiratore della tesi (arXiv:hep-ph/0612228)
 │   ├── dolgov_hansen_semikoz_1997.pdf    <- distorsioni spettrali (arXiv hep-ph/9703315)
 │   └── hohenegger_2008.pdf               <- kernel angolare (arXiv:0806.3098)
 ├── src/
