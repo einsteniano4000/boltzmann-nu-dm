@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+pytest
+# opzionale, per autodiff/Jacobiano e velocità (roadmap punto 3):
+# jax
+# jaxlib
